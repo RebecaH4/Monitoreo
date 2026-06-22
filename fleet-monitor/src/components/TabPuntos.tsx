@@ -231,7 +231,7 @@ export default function TabPuntos({
             <Marker key={p.id} position={[p.lat, p.lng]} icon={savedIcon}>
               <Popup>
                 <div className="text-sm text-blue-900 font-medium">{p.nombre}</div>
-                <div className="text-xs text-blue-600">{p.descripcion}</div>
+                <div className="text-xs text-blue-600">{p.lat.toFixed(6)}, {p.lng.toFixed(6)}</div>
               </Popup>
             </Marker>
           ))}

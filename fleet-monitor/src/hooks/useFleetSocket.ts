@@ -10,6 +10,11 @@ export function useFleetSocket() {
   const socketRef = useRef<Socket | null>(null)
 
   useEffect(() => {
+    if (!SOCKET_URL) {
+      console.warn('VITE_WS_URL not set — socket connection disabled')
+      return
+    }
+
     const socket = io(SOCKET_URL, {
       transports: ['websocket', 'polling'],
       reconnectionAttempts: Infinity,
